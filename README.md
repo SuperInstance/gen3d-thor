@@ -83,7 +83,36 @@ measured timings are recorded below as they are measured.
 
 ### Measured results
 
-_(filled in as each engine passes its proof job)_
+Proof image for every row: the FLUX.1-dev Sitka fishing-boat sample
+(`thor-sample-flux_00001_.png`), seed 4242, 50 steps unless noted.
+GLB figures verified with trimesh on the downloaded artifact.
+
+| Engine | Load | Generate | Output |
+|---|---|---|---|
+| Hunyuan3D-2.1 shape | 130.1 s (incl. first-run rembg fetch) | 112.3 s shape + 6.5 s preview | GLB 9.36 MB, 259,714 verts, 520,224 faces, watertight |
+
+Shape proof job `ca02c1152717` (2026-12-16 00:06 AKST): preview shows
+a recognizable fishing boat — hull, cabin, mast, rigging — from the
+single input photo. Paint and TripoSG rows land below as their proof
+jobs complete.
+
+Process notes from the proof runs:
+
+- The shape service's first cold load fetched the rembg
+  `bria-rmbg-2.0.onnx` model at runtime (~20 s of the 130.1 s load);
+  subsequent loads skip it.
+- TripoSG's first proof attempt failed on a missing
+  `rmbg-1.4/model.safetensors` (October lane stub). Fixed by a
+  hash-gated fetch of briaai/RMBG-1.4 `model.safetensors`
+  (sha256 46ef7fe4…100e87f) into the lane path.
+- Proof monitoring lesson: a 10 s poll timeout is too tight while the
+  paint pipeline holds the GIL; the monitor died while the job ran
+  fine. Poll with 30 s timeouts and retries, and treat a dead monitor
+  as a monitoring failure, not a job failure.
+- Concurrency lesson: Hunyuan paint + a second engine loading pushed
+  the Thor to 122/122 GB with NVRM out-of-memory errors. One heavy
+  GPU job at a time; evict Wan (restart video-studio) before cold 3D
+  loads when headroom is thin.
 
 ## Layout
 
