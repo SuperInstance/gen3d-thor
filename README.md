@@ -89,12 +89,21 @@ GLB figures verified with trimesh on the downloaded artifact.
 
 | Engine | Load | Generate | Output |
 |---|---|---|---|
-| Hunyuan3D-2.1 shape | 130.1 s (incl. first-run rembg fetch) | 112.3 s shape + 6.5 s preview | GLB 9.36 MB, 259,714 verts, 520,224 faces, watertight |
+| Hunyuan3D-2.1 shape | 130.1 s cold (62.4 s warm) | 112.3 s shape + 6.5 s preview | GLB 9.36 MB, 259,714 verts, 520,224 faces, watertight |
+| Hunyuan3D-2.1 paint (PBR) | 112.9 s paint pipeline (warm) | 112.3 s shape + 316.2 s paint + 3.1 s preview | GLB 6.41 MB, 33,318 verts, 40,000 faces, PBRMaterial with 2048×2048 baseColor + metallicRoughness maps, UVs present |
+| TripoSG shape | 46.5 s | 29.4 s gen + 4.5 s preview | GLB 18.8 MB, 522,655 verts, 1,044,542 faces, shape only (no textures) |
 
 Shape proof job `ca02c1152717` (2026-12-16 00:06 AKST): preview shows
 a recognizable fishing boat — hull, cabin, mast, rigging — from the
-single input photo. Paint and TripoSG rows land below as their proof
-jobs complete.
+single input photo. Paint proof job `5786a0e34739` (01:14 AKST):
+red hull, blue stripe, tan cabin — texture matches the source photo's
+palette. TripoSG proof job `685e976edc31` (01:16 AKST): cleanest hull
+of the three, small fin artifact under the stern.
+
+Resident footprints (RSS): TripoSG loaded ≈ 9.0 GB; Hunyuan service
+peak 32.3 GB with shape+paint resident (systemd memory peak), ~0.8 GB
+idle before first load. Both services lazy-load and answer `/health`
+from the LAN address.
 
 Process notes from the proof runs:
 
