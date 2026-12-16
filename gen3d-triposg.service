@@ -1,0 +1,17 @@
+[Unit]
+Description=TripoSG image-to-3D service (shape only)
+After=network-online.target
+
+[Service]
+Type=simple
+User=caseydigennaro
+WorkingDirectory=/home/caseydigennaro/gen3d-studio/triposg
+ExecStart=/home/caseydigennaro/sitka-distill/gen3d/.venv/bin/python -m uvicorn app:app --host 0.0.0.0 --port 8216
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+Environment=HF_HUB_OFFLINE=1
+Environment=TRANSFORMERS_OFFLINE=1
+
+[Install]
+WantedBy=multi-user.target
